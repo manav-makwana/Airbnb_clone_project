@@ -1,0 +1,345 @@
+.show-container {
+  min-height: 90vh;
+  padding: 30px 20px;
+  background-color: #fafafa;
+  display: flex;
+  flex-direction: column;  
+  align-items: center;     
+  gap: 30px;       
+    background: linear-gradient(135deg, #fff6f0, #ffeef8);
+       
+}
+
+.show-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1100px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* LEFT SIDE IMAGE */
+.image-section {
+  width: 100%;
+  height: 100%;
+}
+
+.image-section img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* RIGHT SIDE DETAILS */
+.details-section {
+  padding: 10px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.description {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info p {
+  font-size: 16px;
+  padding: 12px 15px;
+  background: #f5f5f5;
+  border-left: 4px solid #0077ff;
+  border-radius: 6px;
+  margin: 0;
+}
+
+/* Loading / Error */
+.loading,
+.error {
+  font-size: 20px;
+  text-align: center;
+  padding: 40px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .show-card {
+    grid-template-columns: 1fr;
+  }
+
+  .image-section {
+    height: 300px;
+  }
+
+  .details-section {
+    padding: 25px;
+  }
+}
+.button-group {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content:space-evenly; 
+  gap: 15px;
+}
+
+.edit-btn,
+.delete-btn,.book-btn {
+  padding: 10px 20px;
+  font-size: 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.book-btn{
+  background-color: #E00B41;
+  color: white;
+}
+
+.edit-btn {
+  background-color: #0077ff;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #005fd1;
+}
+
+.delete-btn {
+  background-color: #e53935;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #c62828;
+}
+/* ------------------------------------------------------------------------------------------------------------------ */
+/* comment section */
+.comment-container {
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+  margin-right: 50px;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.comment-container h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.comment-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+select,
+textarea {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+select:focus,
+textarea:focus {
+  border-color: #4a90e2;
+}
+
+textarea {
+  resize: none;
+}
+
+.comment-btn {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: #4a90e2;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.comment-btn:hover {
+  background-color: #357abd;
+}
+
+/* -------------------------------------------------------------------------------------------------------------------- */
+/* all comments */
+/* Container */
+.commentshow-contaniter {
+  margin-top: 40px;
+  padding: 0 20px;
+}
+
+.commentshow-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.commentshow-header h3{
+  font-size: 20px;
+  font-weight: 600;
+}
+
+
+/* Grid Layout - 2 per row */
+.commentshow-section {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+
+/* Card Style */
+.commentshow-body {  
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  /* Overflow handling */
+  max-height: 180px;
+  overflow-y: auto;
+  overflow-wrap: break-word;
+   display: flex;
+  flex-direction: column;
+}
+
+/* Author Name */
+.review-author {
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+/* Hover effect */
+.commentshow-body:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Comment text */
+.commentshow-body h4 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Rating Styling */
+.review-rating {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Scrollbar styling (optional clean look) */
+.commentshow-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.commentshow-body::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+/* Delete Button */
+.delete-btn2 {
+  padding: 6px 12px;
+  background-color: #ff4d4f;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  align-self: flex-end;
+}
+
+/* Hover */
+.delete-btn2:hover {
+  background-color: #d9363e;
+  transform: scale(1.05);
+}
+
+/* Active Click Effect */
+.delete-btn2:active {
+  transform: scale(0.95);
+}
+
+/* Responsive - 1 per row on small screens */
+@media (max-width: 768px) {
+  .commentshow-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------------- */
+/* tosatcontainer */
+
+/* Toast container position spacing */
+.custom-toast-container {
+  margin-top: 70px;   /* push down from navbar */
+  width: 350px;
+}
+
+/* Toast box */
+.custom-toast {
+  border-radius: 10px !important;
+  font-size: 14px;
+  padding: 12px !important;
+}
+
+/* Toast body text */
+.custom-toast-body {
+  font-weight: 500;
+}
+
+/* Success toast */
+.Toastify__toast--success {
+  background-color: #28a745 !important;
+}
+
+/* Error toast */
+.Toastify__toast--error {
+  background-color: #dc3545 !important;
+}

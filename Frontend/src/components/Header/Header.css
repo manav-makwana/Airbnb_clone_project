@@ -1,0 +1,146 @@
+/* Header */
+.header {
+  width: 100%;
+  background: #ffffff;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+  height: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #2e7d32;
+  letter-spacing: 1px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+/* Navigation */
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  padding: 5px 0;
+  transition: 0.3s ease;
+}
+
+/* Smooth underline animation */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background-color: #2e7d32;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #2e7d32;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Logout Button */
+.logout-btn {
+  background-color: #2e7d32;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+  background-color: #256628;
+  transform: translateY(-1px);
+}
+
+.logout-btn:active {
+  transform: translateY(0);
+}
+
+/* Fix search item alignment */
+.search-item {
+  display: flex;
+  align-items: center;
+}
+
+/* Make search smaller inside navbar */
+.search-item .search-container {
+  margin: 0;
+  max-width: 250px;
+}
+
+/* Reduce input height for navbar */
+.search-item .search-input {
+  padding: 8px 35px 8px 35px;
+  font-size: 14px;
+}
+
+
+/* ---------------------------------------------------------------------------------------------------- */
+/* tosatcontainer */
+
+/* Toast container position spacing */
+.custom-toast-container {
+  margin-top: 70px;   /* push down from navbar */
+  width: 350px;
+}
+
+/* Toast box */
+.custom-toast {
+  border-radius: 10px !important;
+  font-size: 14px;
+  padding: 12px !important;
+}
+
+/* Toast body text */
+.custom-toast-body {
+  font-weight: 500;
+}
+
+/* Success toast */
+.Toastify__toast--success {
+  background-color: #28a745 !important;
+}
+
+/* Error toast */
+.Toastify__toast--error {
+  background-color: #dc3545 !important;
+}

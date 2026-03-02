@@ -1,0 +1,92 @@
+.home {
+  text-align: center;
+  padding: 40px;
+}
+
+.home-title {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.home-subtitle {
+  margin-bottom: 30px;
+  color: gray;
+}
+
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 250px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  background: white;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.explore-section{
+  margin-top: 20px;
+}
+
+.login-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.login-btn:hover {
+  background-color: #0056b3;
+}
+
+/* ---------------------------------------------------------------------------------------------------- */
+/* tosatcontainer */
+
+/* Toast container position spacing */
+.custom-toast-container {
+  margin-top: 70px;   /* push down from navbar */
+  width: 350px;
+}
+
+/* Toast box */
+.custom-toast {
+  border-radius: 10px !important;
+  font-size: 14px;
+  padding: 12px !important;
+}
+
+/* Toast body text */
+.custom-toast-body {
+  font-weight: 500;
+}
+
+/* Success toast */
+.Toastify__toast--success {
+  background-color: #28a745 !important;
+}
+
+/* Error toast */
+.Toastify__toast--error {
+  background-color: #dc3545 !important;
+}

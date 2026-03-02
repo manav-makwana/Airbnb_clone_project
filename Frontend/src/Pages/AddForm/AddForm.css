@@ -1,0 +1,131 @@
+/* Container */
+.form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  background: linear-gradient(135deg, #fff6f0, #ffeef8);
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Form Card */
+.form-card {
+  background-color: #ffffff;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect */
+.form-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Labels */
+.form-card label {
+  font-weight: 500;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Input fields */
+.form-card input {
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Input focus */
+.form-card input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* Submit button */
+.submit-btn {
+  padding: 12px;
+  background-color: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+/* Button hover */
+.submit-btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+}
+/* Image Preview */
+.preview-image {
+  width: 100%;
+  max-width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.preview-image:hover {
+  transform: scale(1.02);
+}
+
+.image-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .form-card {
+    padding: 20px;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------------- */
+/* tosatcontainer */
+
+/* Toast container position spacing */
+.custom-toast-container {
+  margin-top: 70px;   /* push down from navbar */
+  width: 350px;
+}
+
+/* Toast box */
+.custom-toast {
+  border-radius: 10px !important;
+  font-size: 14px;
+  padding: 12px !important;
+}
+
+/* Toast body text */
+.custom-toast-body {
+  font-weight: 500;
+}
+
+/* Success toast */
+.Toastify__toast--success {
+  background-color: #28a745 !important;
+}
+
+/* Error toast */
+.Toastify__toast--error {
+  background-color: #dc3545 !important;
+}
