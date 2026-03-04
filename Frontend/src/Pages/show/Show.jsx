@@ -7,6 +7,7 @@ import "react-toastify/dist/ReactToastify.css";
 import api from "../../api/api.js";
 import { useSelector } from "react-redux";
 import Book from "../Book/Book.jsx";
+import { CommentBox } from "../../components";
 
 export default function Show() {
   const auth = useSelector((state) => state.auth.status);
@@ -15,10 +16,6 @@ export default function Show() {
 
   const [listing, setListing] = useState({});
   const [loading, setLoading] = useState(true);
-  const [comment, setComment] = useState({
-    comment: "",
-    rating: 5,
-  });
   const [fillter, setFillter] = useState("0");
 
   const { id } = useParams();
@@ -90,30 +87,8 @@ export default function Show() {
     navigate("/listings");
   };
 
-  // handle comment form input
-  let handleform = (e) => {
-    setComment((prevstate) => ({
-      ...prevstate,
-      [e.target.name]: e.target.value,
-    }));
-  };
-
-  //add comment
-
-  let handlecomment = async (e) => {
-    e.preventDefault();
-    try {
-      const res = await api.post(`/listings/${id}/review`, comment);
-      toast.success(res.data.message);
-      setComment({
-        comment: "",
-        rating: 5,
-      });
-      await fetchListing();
-    } catch (error) {
-      console.log(error);
-      toast.error(error.response?.data?.message || "Something went wrong");
-    }
+  const commentcomplete = async () => {
+    await fetchListing();
   };
 
   // comment delete
@@ -181,53 +156,12 @@ export default function Show() {
             </button>
           </div>
           <div className="button-group">
-              <Book listing={listing}/>
+            <Book listing={listing} />
           </div>
         </div>
         <hr />
         {/* comment box */}
-        {auth && (
-          <div className="comment-container">
-            <h3>Leave a Comment</h3>
-            <div className="comment-section">
-              <form onSubmit={handlecomment}>
-                <div className="form-group">
-                  <label htmlFor="rating">Rating :</label>
-                  <select
-                    id="rating"
-                    name="rating"
-                    value={comment.rating}
-                    onChange={handleform}
-                    required
-                  >
-                    <option value="5">★★★★★ (5)</option>
-                    <option value="4">★★★★☆ (4)</option>
-                    <option value="3">★★★☆☆ (3)</option>
-                    <option value="2">★★☆☆☆ (2)</option>
-                    <option value="1">★☆☆☆☆ (1)</option>
-                  </select>
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="comment">Comment :</label>
-                  <textarea
-                    id="comment"
-                    name="comment"
-                    rows="4"
-                    placeholder="Enter a comment for review"
-                    value={comment.comment}
-                    onChange={handleform}
-                    required
-                  ></textarea>
-                </div>
-
-                <button type="submit" className="comment-btn">
-                  Add Comment
-                </button>
-              </form>
-            </div>
-          </div>
-        )}
+        <CommentBox listingid={id} onComplete={commentcomplete} />
       </div>
       <hr />
       {/* all comments  */}
