@@ -56,12 +56,10 @@ async function main() {
   await mongoose.connect(dburl);
 }
 
-app.use(
-  cors({
-    origin:"https://myhoyelsroyal.netlify.app",
-    credentials: true,
-  }),
-);
+app.use(cors({
+  origin: "https://myhoyelsroyal.netlify.app",
+  credentials: true,
+}));
 
 app.listen(process.env.PORT, () => {
   console.log(`server is running on port ${process.env.PORT}`);
