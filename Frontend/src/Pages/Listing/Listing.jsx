@@ -30,7 +30,7 @@ function Listing() {
         console.log(error);
         setListing([]);
       } finally {
-        setLoading(false); 
+        setLoading(false);
       }
     };
 
@@ -45,13 +45,13 @@ function Listing() {
     navigate(`/show/${id}`);
   };
 
- if (loading) {
-  return (
-    <div className="loading-container">
-      <h1>Loading...</h1>
-    </div>
-  );
-}
+  if (loading) {
+    return (
+      <div className="loading-container">
+        <h1>Loading...</h1>
+      </div>
+    );
+  }
 
   return (
     <>
