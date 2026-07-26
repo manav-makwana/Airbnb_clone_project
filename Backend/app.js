@@ -58,7 +58,7 @@ async function main() {
 
 app.use(
   cors({
-    origin: "https://myhoyelsroyal.netlify.app/",
+    origin:"https://myhoyelsroyal.netlify.app",
     credentials: true,
   }),
 );
